@@ -8,11 +8,12 @@ content:
         summary: Charge successful
         value:
           status: success
-          message: Successful
-          data:
-            reference: 7PVGX8MEk85tgeEpVDtD
-            trans: '5900550293'
-            trxref: 7PVGX8MEk85tgeEpVDtD
+          message: Success
+          response: Approved
+          reference: 7PVGX8MEk85tgeEpVDtD
+          trxref: 7PVGX8MEk85tgeEpVDtD
+          trans: '5900550293'
+          redirecturl: https://example.com/callback?trxref=7PVGX8MEk85tgeEpVDtD&reference=7PVGX8MEk85tgeEpVDtD
       auth:
         summary: Authentication required
         value:

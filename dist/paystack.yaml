@@ -10899,27 +10899,37 @@ components:
         message:
           type: string
           description: A short description of the outcome
+        response:
+          type: string
+          description: The response from the card processor, returned when `status` is `success`
+        reference:
+          type: string
+          description: The transaction reference, returned when `status` is `success`
+        trxref:
+          type: string
+          description: The transaction reference, returned when `status` is `success`
+        trans:
+          type: string
+          description: The transaction ID, returned when `status` is `success`
+        redirecturl:
+          type: string
+          description: Your callback URL with the transaction reference appended, returned when `status` is `success`
         data:
           type: object
+          description: Returned when `status` is `auth`
           properties:
             auth:
               type: string
-              description: The authentication type required, returned when `status` is `auth`
+              description: The authentication type required
             redirectUrl:
               type: string
-              description: The URL to redirect the customer to for authentication, returned when `status` is `auth`
+              description: The URL to redirect the customer to for authentication
             reference:
               type: string
               description: The transaction reference
             transaction:
               type: string
               description: The transaction ID
-            trans:
-              type: string
-              description: The transaction ID, returned when `status` is `success`
-            trxref:
-              type: string
-              description: The transaction reference, returned when `status` is `success`
     PlanListResponseArray:
       type: object
       properties:
@@ -18986,11 +18996,12 @@ components:
               summary: Charge successful
               value:
                 status: success
-                message: Successful
-                data:
-                  reference: 7PVGX8MEk85tgeEpVDtD
-                  trans: '5900550293'
-                  trxref: 7PVGX8MEk85tgeEpVDtD
+                message: Success
+                response: Approved
+                reference: 7PVGX8MEk85tgeEpVDtD
+                trxref: 7PVGX8MEk85tgeEpVDtD
+                trans: '5900550293'
+                redirecturl: https://example.com/callback?trxref=7PVGX8MEk85tgeEpVDtD&reference=7PVGX8MEk85tgeEpVDtD
             auth:
               summary: Authentication required
               value:
