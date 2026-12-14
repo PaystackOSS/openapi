@@ -1,0 +1,30 @@
+description: Google Pay charge response
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/GooglePayChargeResponse.yaml
+    examples:
+      success:
+        summary: Charge successful
+        value:
+          status: success
+          message: Successful
+          data:
+            reference: 7PVGX8MEk85tgeEpVDtD
+            trans: '5900550293'
+            trxref: 7PVGX8MEk85tgeEpVDtD
+      auth:
+        summary: Authentication required
+        value:
+          status: auth
+          message: Authentication required
+          data:
+            auth: 3DS
+            redirectUrl: https://standard.paystack.co/charge/auth/7PVGX8MEk85tgeEpVDtD
+            reference: 7PVGX8MEk85tgeEpVDtD
+            transaction: '5900550293'
+      failed:
+        summary: Charge failed
+        value:
+          status: failed
+          message: Transaction could not be processed

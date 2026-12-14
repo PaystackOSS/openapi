@@ -1,0 +1,29 @@
+type: object
+properties:
+  status:
+    type: string
+    description: The outcome of the charge. `success` means the charge succeeded, `auth` means the customer must complete 3D Secure, and `failed` means the charge didn't go through.
+  message:
+    type: string
+    description: A short description of the outcome
+  data:
+    type: object
+    properties:
+      auth:
+        type: string
+        description: The authentication type required, returned when `status` is `auth`
+      redirectUrl:
+        type: string
+        description: The URL to redirect the customer to for authentication, returned when `status` is `auth`
+      reference:
+        type: string
+        description: The transaction reference
+      transaction:
+        type: string
+        description: The transaction ID
+      trans:
+        type: string
+        description: The transaction ID, returned when `status` is `success`
+      trxref:
+        type: string
+        description: The transaction reference, returned when `status` is `success`

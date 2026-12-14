@@ -56,6 +56,10 @@ tags:
     description: |
       A collection of endpoints for managing application's top-level domain or subdomain accepting payment via Apple Pay
     x-product-name: Apple Pay
+  - name: Google Pay
+    description: |
+      A collection of endpoints for charging payments made with Google Pay
+    x-product-name: Google Pay
   - name: Plan
     description: |
       A collection of endpoints for creating and managing recurring payment
@@ -2443,6 +2447,47 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        default:
+          description: Server error
+  /google-pay/charge:
+    post:
+      tags:
+        - Google Pay
+      summary: Charge Token
+      description: |
+        Charge the payment token returned by Google Pay against an initialized transaction.
+
+        > Call this endpoint from your server with your secret key.
+      operationId: googlePay_charge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GooglePayCharge'
+      responses:
+        '200':
+          $ref: '#/components/responses/GooglePayChargeSuccess'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                status: false
+                message: This integration is not enabled for Google Pay
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Transaction not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                status: false
+                message: Transaction not found
         default:
           description: Server error
   /plan:
@@ -10759,6 +10804,96 @@ components:
       example:
         status: true
         message: Domain successfully registered on Apple Pay
+    GooglePayCharge:
+      type: object
+      required:
+        - reference
+        - paymentObject
+      properties:
+        reference:
+          description: The reference of the transaction you initialized for this payment
+          type: string
+          minLength: 1
+          maxLength: 100
+        paymentObject:
+          description: The `PaymentData` object returned by Google Pay's `loadPaymentData()`. Send it unchanged.
+          type: object
+          required:
+            - paymentMethodData
+          additionalProperties: true
+          properties:
+            paymentMethodData:
+              type: object
+              required:
+                - tokenizationData
+              additionalProperties: true
+              properties:
+                type:
+                  type: string
+                  description: The payment method type
+                description:
+                  type: string
+                  description: A description of the card, such as its network and last four digits
+                info:
+                  type: object
+                  additionalProperties: true
+                  description: Card details returned by Google Pay
+                tokenizationData:
+                  type: object
+                  required:
+                    - token
+                  properties:
+                    type:
+                      type: string
+                      description: The tokenization type
+                    token:
+                      type: string
+                      minLength: 1
+                      description: The encrypted payment token
+      example:
+        reference: 7PVGX8MEk85tgeEpVDtD
+        paymentObject:
+          apiVersion: 2
+          apiVersionMinor: 0
+          paymentMethodData:
+            type: CARD
+            description: Visa •••• 1111
+            info:
+              cardNetwork: VISA
+              cardDetails: '1111'
+            tokenizationData:
+              type: PAYMENT_GATEWAY
+              token: '{"signature":"MEUCIQ...","protocolVersion":"ECv2","signedMessage":"{...}"}'
+    GooglePayChargeResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: The outcome of the charge. `success` means the charge succeeded, `auth` means the customer must complete 3D Secure, and `failed` means the charge didn't go through.
+        message:
+          type: string
+          description: A short description of the outcome
+        data:
+          type: object
+          properties:
+            auth:
+              type: string
+              description: The authentication type required, returned when `status` is `auth`
+            redirectUrl:
+              type: string
+              description: The URL to redirect the customer to for authentication, returned when `status` is `auth`
+            reference:
+              type: string
+              description: The transaction reference
+            transaction:
+              type: string
+              description: The transaction ID
+            trans:
+              type: string
+              description: The transaction ID, returned when `status` is `success`
+            trxref:
+              type: string
+              description: The transaction reference, returned when `status` is `success`
     PlanListResponseArray:
       type: object
       properties:
@@ -18814,6 +18949,37 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApplePayCreateOkModel'
+    GooglePayChargeSuccess:
+      description: Google Pay charge response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GooglePayChargeResponse'
+          examples:
+            success:
+              summary: Charge successful
+              value:
+                status: success
+                message: Successful
+                data:
+                  reference: 7PVGX8MEk85tgeEpVDtD
+                  trans: '5900550293'
+                  trxref: 7PVGX8MEk85tgeEpVDtD
+            auth:
+              summary: Authentication required
+              value:
+                status: auth
+                message: Authentication required
+                data:
+                  auth: 3DS
+                  redirectUrl: https://standard.paystack.co/charge/auth/7PVGX8MEk85tgeEpVDtD
+                  reference: 7PVGX8MEk85tgeEpVDtD
+                  transaction: '5900550293'
+            failed:
+              summary: Charge failed
+              value:
+                status: failed
+                message: Transaction could not be processed
     PlanListSuccess:
       description: Plan List response
       content:
