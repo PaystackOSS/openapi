@@ -62,13 +62,13 @@ get:
       description: The offset to retrieve data from
     - in: query
       name: from
-      description: The start date
+      description: The start date. Must be within the last 3 years.
       schema:
         type: string
         format: date-time
     - in: query
       name: to
-      description: The end date
+      description: The end date. Must be within the last 3 years.
       schema:
         type: string
         format: date-time

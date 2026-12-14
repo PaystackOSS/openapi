@@ -3,7 +3,7 @@ required:
   - transaction
 properties:
   transaction:
-    description: The reference of a previosuly completed transaction
+    description: The reference of a previously completed transaction. The transaction must be from the last year.
     type: string
   amount:
     description: >-
