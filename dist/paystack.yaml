@@ -13150,6 +13150,9 @@ components:
         currency:
           description: Specify the currency of the invoice. Allowed values are NGN, GHS, ZAR and USD. Defaults to NGN
           type: string
+        redirect_url:
+          description: Specify a URL for Paystack to redirect to on a successful payment
+          type: string
         due_date:
           description: ISO 8601 representation of request due date
           type: string
