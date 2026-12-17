@@ -8,14 +8,14 @@ get:
   parameters:
     - in: query
       name: from
-      description: The start date
+      description: The start date. Must be within the last 3 years.
       schema:
         type: string
         format: date-time
       example: '2024-06-01T00:00:01Z'
     - in: query
       name: to
-      description: The end date
+      description: The end date. Must be within the last 3 years.
       schema:
         type: string
         format: date-time

@@ -12,6 +12,19 @@ get:
   summary: Fetch Product Orders
   description: Fetch all orders for a particular product
   operationId: order_product
+  parameters:
+    - in: query
+      name: from
+      schema:
+        type: string
+        format: date-time
+      description: The start date. Must be within the last 3 years.
+    - in: query
+      name: to
+      schema:
+        type: string
+        format: date-time
+      description: The end date. Must be within the last 3 years.
   responses:
     '200':
       $ref: ../components/responses/OrderFetchProductSuccess.yaml

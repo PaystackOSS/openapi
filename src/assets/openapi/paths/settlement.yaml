@@ -17,6 +17,18 @@ get:
       schema:
         type: integer
       example: 2
+    - name: from
+      description: The start date. Must be within the last 3 years.
+      in: query
+      schema:
+        type: string
+        format: date-time
+    - name: to
+      description: The end date. Must be within the last 3 years.
+      in: query
+      schema:
+        type: string
+        format: date-time
   responses:
     '200':
       $ref: ../components/responses/Ok.yaml
