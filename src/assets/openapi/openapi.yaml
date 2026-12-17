@@ -66,6 +66,10 @@ tags:
       A collection of endpoints for managing application's top-level domain or
       subdomain accepting payment via Apple Pay
     x-product-name: Apple Pay
+  - name: Google Pay
+    description: |
+      A collection of endpoints for charging payments made with Google Pay
+    x-product-name: Google Pay
   - name: Plan
     description: |
       A collection of endpoints for creating and managing recurring payment
@@ -256,6 +260,8 @@ paths:
     $ref: paths/dedicated_account_available_providers.yaml
   /apple-pay/domain:
     $ref: paths/apple-pay_domain.yaml
+  /google-pay/charge:
+    $ref: paths/google-pay_charge.yaml
   /plan:
     $ref: paths/plan.yaml
   /plan/{code}:

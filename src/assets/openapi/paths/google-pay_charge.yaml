@@ -1,0 +1,40 @@
+post:
+  tags:
+    - Google Pay
+  summary: Charge Token
+  description: |
+    Charge the payment token returned by Google Pay against an initialized transaction.
+
+    > Call this endpoint from your server with your secret key.
+  operationId: googlePay_charge
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/GooglePayCharge.yaml
+  responses:
+    '200':
+      $ref: ../components/responses/GooglePayChargeSuccess.yaml
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Error.yaml
+          example:
+            status: false
+            message: This integration is not enabled for Google Pay
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '404':
+      description: Transaction not found
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Error.yaml
+          example:
+            status: false
+            message: Transaction not found
+    default:
+      description: Server error

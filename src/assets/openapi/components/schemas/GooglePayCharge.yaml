@@ -1,0 +1,85 @@
+type: object
+required:
+  - reference
+  - paymentObject
+properties:
+  reference:
+    description: The reference of the transaction you initialized for this payment
+    type: string
+    minLength: 1
+    maxLength: 100
+  paymentObject:
+    description: The `PaymentData` object returned by Google Pay's `loadPaymentData()`. Send it unchanged.
+    type: object
+    required:
+      - paymentMethodData
+    additionalProperties: true
+    properties:
+      paymentMethodData:
+        type: object
+        required:
+          - tokenizationData
+        additionalProperties: true
+        properties:
+          type:
+            type: string
+            description: The payment method type
+          description:
+            type: string
+            description: A description of the card, such as its network and last four digits
+          info:
+            type: object
+            additionalProperties: false
+            description: Card details returned by Google Pay
+            properties:
+              cardNetwork:
+                type: string
+                description: The card network, such as `VISA` or `MASTERCARD`
+              cardDetails:
+                type: string
+                description: The last four digits of the card
+              cardFundingSource:
+                type: string
+                description: The card funding source, such as `CREDIT` or `DEBIT`
+              billingAddress:
+                type: object
+                additionalProperties: true
+                description: The billing address, if you requested it from Google Pay
+              assuranceDetails:
+                type: object
+                additionalProperties: false
+                description: Google Pay's checks on the card and cardholder
+                properties:
+                  accountVerified:
+                    type: boolean
+                    description: Whether Google verified the account
+                  cardHolderAuthenticated:
+                    type: boolean
+                    description: Whether Google authenticated the cardholder
+          tokenizationData:
+            type: object
+            additionalProperties: false
+            required:
+              - token
+            properties:
+              type:
+                type: string
+                description: The tokenization type
+              token:
+                type: string
+                minLength: 1
+                description: The encrypted payment token
+example:
+  reference: 7PVGX8MEk85tgeEpVDtD
+  paymentObject:
+    apiVersion: 2
+    apiVersionMinor: 0
+    paymentMethodData:
+      type: CARD
+      description: Visa •••• 1111
+      info:
+        cardNetwork: VISA
+        cardDetails: '1111'
+      tokenizationData:
+        type: PAYMENT_GATEWAY
+        token: '{"signature":"MEUCIQ...","protocolVersion":"ECv2","signedMessage":"{...}"}'
